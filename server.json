@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "sh.socialapi/socialapi",
+  "title": "SocialAPI",
+  "description": "Public social media data from TikTok, Instagram, YouTube, X, Reddit and more, in one schema.",
+  "version": "1.0.0",
+  "websiteUrl": "https://socialapi.sh/docs/mcp",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://api.socialapi.sh/mcp" }
+  ]
+}
