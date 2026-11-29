@@ -14,6 +14,10 @@
   <a href="https://socialapi.sh/pricing">Pricing</a>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/connectors/sh.socialapi/socialapi"><img src="https://glama.ai/mcp/connectors/sh.socialapi/socialapi/badges/score.svg" alt="SocialAPI MCP connector"></a>
+</p>
+
 ---
 
 SocialAPI is the social media API for apps and AI agents. Its hosted MCP server lets an assistant read public profiles, posts, comments, searches and trends from TikTok, Instagram, YouTube, X, Reddit, LinkedIn, Facebook, Threads, Pinterest, Bluesky, Twitch and more, in one schema.
