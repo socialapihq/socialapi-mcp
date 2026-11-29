@@ -1,0 +1,52 @@
+{
+  "author": "socialapihq",
+  "authorUrl": "https://github.com/socialapihq",
+  "cloudEndpoint": "https://api.socialapi.sh/mcp",
+  "description": "Read public social media data from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and more, in one schema. Hosted, with OAuth sign-in.",
+  "homepage": "https://socialapi.sh",
+  "icon": "https://socialapi.sh/images/socialapi-tile-512.png",
+  "identifier": "socialapihq-socialapi-mcp",
+  "name": "SocialAPI",
+  "prompts": [],
+  "resources": [],
+  "tags": ["social-media", "tiktok", "instagram", "youtube", "reddit", "linkedin", "x", "api"],
+  "tools": [
+    {
+      "name": "find_endpoints",
+      "title": "Find Endpoints",
+      "description": "Finds the SocialAPI endpoints for a task: each one's name, what it returns and costs, and its parameters. Search in plain words (\"tiktok comments\", \"reels of an instagram account\"); add `platform` to search one platform, or give `platform` alone to list its endpoints. Free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What you need, in plain words, such as \"instagram post comments\"." },
+          "platform": { "type": "string", "description": "Only this platform's endpoints." }
+        },
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "call_endpoint",
+      "title": "Call Endpoint",
+      "description": "Calls a SocialAPI endpoint and answers its JSON: `{ data }` for one item, `{ data, pagination }` for a list. `endpoint` is a name `find_endpoints` gave (such as `tiktok_profile`), `arguments` its parameters (such as `{\"handle\": \"nike\"}`). It costs what the endpoint states (1 credit for most); a cached answer and a refused call are free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "endpoint": { "type": "string", "description": "The endpoint's name, such as \"tiktok_post_comments\"." },
+          "arguments": { "type": "object", "description": "Its parameters, such as {\"handle\": \"nike\"}." }
+        },
+        "required": ["endpoint"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "get_credits",
+      "title": "Get Credits",
+      "description": "The workspace's credit balance. Free.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+      "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false }
+    }
+  ],
+  "version": "1.0.0"
+}
