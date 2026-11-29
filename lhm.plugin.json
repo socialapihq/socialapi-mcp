@@ -5,7 +5,7 @@
   "description": "Read public social media data from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and more, in one schema. Hosted, with OAuth sign-in.",
   "homepage": "https://socialapi.sh",
   "icon": "https://socialapi.sh/images/socialapi-tile-512.png",
-  "identifier": "socialapihq-socialapi-mcp",
+  "identifier": "socialapi",
   "name": "SocialAPI",
   "prompts": [],
   "resources": [],
