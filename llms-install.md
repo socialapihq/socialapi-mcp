@@ -43,6 +43,24 @@ If the user has a key from **API Keys** at https://app.socialapi.sh, send it as 
 }
 ```
 
+## Running It Locally
+
+For a client that runs servers on the user's machine, the npm package `@socialapihq/mcp` (Node.js 18 or later) runs it over stdio with the user's API key:
+
+```json
+{
+  "mcpServers": {
+    "socialapi": {
+      "command": "npx",
+      "args": ["-y", "@socialapihq/mcp"],
+      "env": {
+        "SOCIALAPI_API_KEY": "sapi_YOUR_KEY"
+      }
+    }
+  }
+}
+```
+
 ## Check the Connection
 
 Call the `get_credits` tool. If it answers with a balance, the server is connected. Then use `find_endpoints` to find an endpoint in plain words and `call_endpoint` to call it.

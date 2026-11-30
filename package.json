@@ -1,0 +1,50 @@
+{
+  "name": "@socialapihq/mcp",
+  "version": "1.0.0",
+  "description": "SocialAPI's MCP server: public social media data from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and more, in one schema",
+  "license": "MIT",
+  "type": "module",
+  "author": "SocialAPI <support@socialapi.sh>",
+  "homepage": "https://socialapi.sh/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/socialapihq/socialapi-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/socialapihq/socialapi-mcp/issues"
+  },
+  "mcpName": "sh.socialapi/socialapi",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "socialapi",
+    "social-media",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "reddit",
+    "linkedin",
+    "twitter"
+  ],
+  "bin": {
+    "socialapi-mcp": "bin/socialapi-mcp.js"
+  },
+  "main": "./src/server.js",
+  "files": [
+    "bin",
+    "src",
+    "catalog.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "catalog": "node scripts/catalog.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

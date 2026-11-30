@@ -1,0 +1,444 @@
+{
+  "protocolVersion": "2025-11-25",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    }
+  },
+  "serverInfo": {
+    "name": "socialapi",
+    "title": "SocialAPI",
+    "version": "0.1.0",
+    "websiteUrl": "https://socialapi.sh"
+  },
+  "instructions": "SocialAPI reads public social media data from Bluesky, YouTube, TikTok, Twitch, Pinterest, LinkedIn, Reddit, Kick, Douyin, Instagram, Facebook, X, Threads and Telegram: profiles, posts, comments, searches, trends and more, in one schema. Find the endpoint for a task with `find_endpoints` (in plain words, such as \"tiktok comments\"), then call it with `call_endpoint`. An endpoint's name and parameters stay valid for the whole conversation: search once per kind of call. Name an account by `handle` or `url`, a post by `url` or `id`. Each call costs credits from the workspace (1 for most, 5 for a transcript; a cached answer and a refused call are free); `get_credits` tells how many are left, for free. A list answers `pagination.nextCursor`: pass it as `cursor` for the next page while `pagination.hasMore` is true.",
+  "tools": [
+    {
+      "name": "find_endpoints",
+      "title": "Find Endpoints",
+      "description": "Finds the SocialAPI endpoints for a task: each one's name, what it returns and costs, and its parameters. Searches in plain words (\"tiktok comments\", \"reels of an instagram account\"); `platform` narrows the search to one platform, or alone lists its endpoints. Free.\n\nWhat SocialAPI reads:\n- Bluesky (30): profile, post, batch, feed, hashtag, list, search, starter-pack, trending\n- YouTube (26): profile, post, batch, community, hashtag, playlist, search, trending\n- TikTok (22): profile, post, collection, hashtag, live, playlist, search, sound, trending\n- Twitch (20): profile, post, batch, category, live, search, trending\n- Pinterest (19): profile, post, board, search, topic, trending, url\n- LinkedIn (17): profile, post, ad, ads, article, company, job, search\n- Reddit (17): profile, post, search, subreddit, trending\n- Kick (16): profile, post, category, live, search, trending\n- Douyin (15): profile, post, hashtag, live, playlist, search, sound, trending\n- Instagram (15): profile, post, highlight, location, search, sound, trending\n- Facebook (13): profile, post, event, events, marketplace\n- X (13): profile, post, community, live, space, trending\n- Threads (10): profile, post, search, trending\n- Telegram (6): profile, post, invite",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What you need, in plain words, such as \"instagram post comments\"."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "bluesky",
+              "youtube",
+              "tiktok",
+              "twitch",
+              "pinterest",
+              "linkedin",
+              "reddit",
+              "kick",
+              "douyin",
+              "instagram",
+              "facebook",
+              "x",
+              "threads",
+              "telegram"
+            ],
+            "description": "Only this platform's endpoints."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find Endpoints",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "call_endpoint",
+      "title": "Call Endpoint",
+      "description": "Calls a SocialAPI endpoint by its name and answers its JSON: `{ data }` for one item, `{ data, pagination }` for a list. `endpoint` is the endpoint's name (such as `tiktok_profile`), `arguments` its parameters (such as `{\"handle\": \"nike\"}`). It costs what the endpoint states (1 credit for most); a cached answer and a refused call are free. A list's next page is its `pagination.nextCursor` given as `cursor`.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "The endpoint's name, such as \"tiktok_post_comments\"."
+          },
+          "arguments": {
+            "type": "object",
+            "description": "Its parameters, such as {\"url\": \"https://www.tiktok.com/@nike/video/7351…\"}."
+          }
+        },
+        "required": [
+          "endpoint"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Call Endpoint",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_credits",
+      "title": "Credits",
+      "description": "The credits left in your workspace. Free, and not counted against the rate limit.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Credits",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "name": "analyze_account",
+      "title": "Analyze an Account",
+      "description": "Profile, recent posts and engagement of one account, with what stands out.",
+      "arguments": [
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        },
+        {
+          "name": "account",
+          "description": "The account's handle or the link to its profile.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "compare_accounts",
+      "title": "Compare Accounts",
+      "description": "Two or more accounts side by side: audience, posting and engagement.",
+      "arguments": [
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        },
+        {
+          "name": "accounts",
+          "description": "The accounts' handles or links, separated by commas.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "audit_engagement",
+      "title": "Audit Engagement",
+      "description": "Checks an account's engagement for signs of bought followers or likes.",
+      "arguments": [
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        },
+        {
+          "name": "account",
+          "description": "The account's handle or the link to its profile.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "summarize_comments",
+      "title": "Summarize the Comments",
+      "description": "What people say under a post: themes, questions, sentiment.",
+      "arguments": [
+        {
+          "name": "url",
+          "description": "The link to the post or video.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "export_comments",
+      "title": "Export Comments",
+      "description": "A post's comments as a CSV table.",
+      "arguments": [
+        {
+          "name": "url",
+          "description": "The link to the post or video.",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "description": "How many comments at most. 200 if not given.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "summarize_video",
+      "title": "Summarize a Video",
+      "description": "A video's transcript, summarized with its key points and quotes.",
+      "arguments": [
+        {
+          "name": "url",
+          "description": "The link to the video (YouTube, TikTok, X, LinkedIn, Reddit…).",
+          "required": true
+        },
+        {
+          "name": "language",
+          "description": "The language of the summary.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "trend_report",
+      "title": "Trend Report",
+      "description": "What is trending on a platform now, and what the trends have in common.",
+      "arguments": [
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        },
+        {
+          "name": "country",
+          "description": "A country, for the platforms whose trends differ by country.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "hashtag_research",
+      "title": "Hashtag Research",
+      "description": "A hashtag's size and its top posts, and who posts under it.",
+      "arguments": [
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        },
+        {
+          "name": "hashtag",
+          "description": "The hashtag, with or without #.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "brand_mentions",
+      "title": "Brand Mentions",
+      "description": "What people say about a brand or product across platforms.",
+      "arguments": [
+        {
+          "name": "brand",
+          "description": "The brand, product or keyword.",
+          "required": true
+        },
+        {
+          "name": "platforms",
+          "description": "The platforms to search, separated by commas.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "find_creators",
+      "title": "Find Creators",
+      "description": "Creators who post about a topic, with their audience and engagement.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "The topic or niche, such as \"home workouts\".",
+          "required": true
+        },
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "content_ideas",
+      "title": "Content Ideas",
+      "description": "Post ideas from what does well on a platform for a topic.",
+      "arguments": [
+        {
+          "name": "topic",
+          "description": "The topic or niche.",
+          "required": true
+        },
+        {
+          "name": "platform",
+          "description": "The platform, such as TikTok, Instagram or YouTube.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "subreddit_research",
+      "title": "Subreddit Research",
+      "description": "A Reddit community's rules, top posts and what its members care about.",
+      "arguments": [
+        {
+          "name": "subreddit",
+          "description": "The subreddit's name, such as r/startups.",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "uri": "socialapi://platforms",
+      "name": "platforms",
+      "title": "Platforms",
+      "description": "Every platform SocialAPI reads, and what it reads of each.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/bluesky",
+      "name": "platforms/bluesky",
+      "title": "Bluesky Endpoints",
+      "description": "The 30 Bluesky endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/youtube",
+      "name": "platforms/youtube",
+      "title": "YouTube Endpoints",
+      "description": "The 26 YouTube endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/tiktok",
+      "name": "platforms/tiktok",
+      "title": "TikTok Endpoints",
+      "description": "The 22 TikTok endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/twitch",
+      "name": "platforms/twitch",
+      "title": "Twitch Endpoints",
+      "description": "The 20 Twitch endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/pinterest",
+      "name": "platforms/pinterest",
+      "title": "Pinterest Endpoints",
+      "description": "The 19 Pinterest endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/linkedin",
+      "name": "platforms/linkedin",
+      "title": "LinkedIn Endpoints",
+      "description": "The 17 LinkedIn endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/reddit",
+      "name": "platforms/reddit",
+      "title": "Reddit Endpoints",
+      "description": "The 17 Reddit endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/kick",
+      "name": "platforms/kick",
+      "title": "Kick Endpoints",
+      "description": "The 16 Kick endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/douyin",
+      "name": "platforms/douyin",
+      "title": "Douyin Endpoints",
+      "description": "The 15 Douyin endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/instagram",
+      "name": "platforms/instagram",
+      "title": "Instagram Endpoints",
+      "description": "The 15 Instagram endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/facebook",
+      "name": "platforms/facebook",
+      "title": "Facebook Endpoints",
+      "description": "The 13 Facebook endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/x",
+      "name": "platforms/x",
+      "title": "X Endpoints",
+      "description": "The 13 X endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/threads",
+      "name": "platforms/threads",
+      "title": "Threads Endpoints",
+      "description": "The 10 Threads endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://platforms/telegram",
+      "name": "platforms/telegram",
+      "title": "Telegram Endpoints",
+      "description": "The 6 Telegram endpoints: what each returns, costs and takes.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://guides/credits",
+      "name": "guides/credits",
+      "title": "Credits",
+      "description": "What a call costs, and what is free.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://guides/pagination",
+      "name": "guides/pagination",
+      "title": "Pagination",
+      "description": "How to read a list past its first page.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://guides/identifiers",
+      "name": "guides/identifiers",
+      "title": "Identifiers",
+      "description": "How to name an account, a post or anything else.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "socialapi://guides/errors",
+      "name": "guides/errors",
+      "title": "Errors",
+      "description": "What a refusal means and what to do about it.",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

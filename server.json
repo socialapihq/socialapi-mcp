@@ -3,7 +3,7 @@
   "name": "sh.socialapi/socialapi",
   "title": "SocialAPI",
   "description": "Public social media data from TikTok, Instagram, YouTube, X, Reddit and more, in one schema.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "websiteUrl": "https://socialapi.sh/docs/mcp",
   "repository": {
     "url": "https://github.com/socialapihq/socialapi-mcp",
@@ -11,9 +11,37 @@
     "id": "1476632524"
   },
   "icons": [
-    { "src": "https://socialapi.sh/images/socialapi-tile-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+    {
+      "src": "https://socialapi.sh/images/socialapi-tile-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
   ],
   "remotes": [
-    { "type": "streamable-http", "url": "https://api.socialapi.sh/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://api.socialapi.sh/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@socialapihq/mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SOCIALAPI_API_KEY",
+          "description": "An API key from https://app.socialapi.sh (API Keys).",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
   ]
 }
