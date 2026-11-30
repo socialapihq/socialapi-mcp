@@ -21,6 +21,7 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/socialapihq/socialapi-mcp"><img src="https://glama.ai/mcp/servers/socialapihq/socialapi-mcp/badges/score.svg" alt="socialapihq/socialapi-mcp MCP server"></a>
   <a href="https://glama.ai/mcp/connectors/sh.socialapi/socialapi"><img src="https://glama.ai/mcp/connectors/sh.socialapi/socialapi/badges/score.svg" alt="SocialAPI MCP connector"></a>
 </p>
 

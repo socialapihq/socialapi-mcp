@@ -31,7 +31,9 @@ lines.on("line", (line) => {
   pending.add(work);
 });
 
-lines.on("close", async () => {
-  await Promise.allSettled([...pending]);
-  process.exit(0);
+// When the client closes stdin, the answers still running are finished and the process
+// ends on its own once nothing is left to do. Never `process.exit()` here: on Windows it
+// aborts (libuv's "UV_HANDLE_CLOSING" assertion) while fetch's sockets are closing.
+lines.on("close", () => {
+  process.exitCode = 0;
 });

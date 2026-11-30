@@ -1,6 +1,6 @@
 {
   "name": "@socialapihq/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SocialAPI's MCP server: public social media data from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and more, in one schema",
   "license": "MIT",
   "type": "module",
