@@ -11,7 +11,7 @@ const catalog = await response.json();
 for (const field of ["tools", "prompts", "resources", "instructions", "serverInfo", "capabilities"]) {
   if (!catalog[field]) throw new Error(`the catalog has no ${field}`);
 }
-writeFileSync(new URL("../catalog.json", import.meta.url), `${JSON.stringify(catalog, null, 2)}\n`);
+writeFileSync(new URL("../src/catalog.json", import.meta.url), `${JSON.stringify(catalog, null, 2)}\n`);
 console.log(
   `catalog.json: ${catalog.tools.length} tools, ${catalog.prompts.length} prompts, ${catalog.resources.length} resources`,
 );

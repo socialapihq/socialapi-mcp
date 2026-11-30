@@ -21,7 +21,7 @@ const KEY_HELP =
 
 /** The catalog shipped with the package: what the server offered when it was built. */
 export function bundledCatalog() {
-  return JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url), "utf8"));
+  return JSON.parse(readFileSync(new URL("./catalog.json", import.meta.url), "utf8"));
 }
 
 /**

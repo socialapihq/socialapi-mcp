@@ -33,8 +33,7 @@
   "main": "./src/server.js",
   "files": [
     "bin",
-    "src",
-    "catalog.json"
+    "src"
   ],
   "scripts": {
     "test": "node --test",
